@@ -10,22 +10,24 @@ Instead of sitting through 6+ hours of beginner syntax tutorials (specifically d
 
 ## Quickstart
 
-Requires Python 3.11+ (3.12 recommended) and [`uv`](https://docs.astral.sh/uv/) (or standard `venv` + `pip`).
+Requires **Python 3.12+** and [`uv`](https://docs.astral.sh/uv/) (or standard `venv` + `pip`). Pre-configured `.vscode/settings.json` and `.vscode/launch.json` are included for instant IDE debugging and pytest discovery.
 
 ```bash
-# 1. Create venv, install deps (Django, pytest, ruff), and run Django migrations
+# 1. Create venv, install deps (Django, pytest, ruff, mypy), and run Django migrations
 make setup
 
-# 2. Run the full verification test suite (pytest + Django ORM/N+1 tests)
+# 2. Run the full verification suite (pytest + Django ORM/N+1 tests) + lint/typecheck
+make lint
 make test
 
-# 3. Run all interactive concept demos
+# 3. Run all interactive concept demos & benchmarks
 make demos
 
-# 4. Start solving hands-on practice katas (each starts failing until you solve the TODOs)
-make practice-01
-make practice-02
-make practice-03
+# 4. Solve hands-on practice katas (each prints a per-exercise [PASS]/[TODO] scorecard!)
+make practice-01    # Core Python, safe_get, memoize
+make practice-02    # Descriptors, context manager, generator
+make practice-03    # Asyncio timeout + bounded concurrency preserving order
+make practice-04    # Django ORM prefetch_related (2 queries) + atomic stock decrement
 
 # 5. Boot the Django lab server (http://127.0.0.1:8000/products/api/)
 make django-run

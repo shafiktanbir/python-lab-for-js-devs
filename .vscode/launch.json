@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: Run Current Lab / Kata",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Django: Run PyShop Server",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/05_django_under_the_hood/manage.py",
+      "args": ["runserver", "8000", "--noreload"],
+      "django": true,
+      "console": "integratedTerminal"
+    }
+  ]
+}

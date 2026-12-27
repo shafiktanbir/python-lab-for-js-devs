@@ -5,6 +5,7 @@ from __future__ import annotations
 import dis
 import gc
 import sys
+import tracemalloc
 
 
 class PointDict:
@@ -25,12 +26,19 @@ def compute_discount(price: float, rate: float) -> float:
     return price * (1.0 - rate)
 
 
-def compare_slots_memory() -> tuple[int, int]:
-    """Return total byte size (object + __dict__) for PointDict vs PointSlots."""
-    p_dict = PointDict(1.0, 2.0)
-    p_slot = PointSlots(1.0, 2.0)
-    dict_bytes = sys.getsizeof(p_dict) + sys.getsizeof(p_dict.__dict__)
-    slot_bytes = sys.getsizeof(p_slot)
+def compare_slots_memory(count: int = 5_000) -> tuple[int, int]:
+    """Measure real heap footprint with tracemalloc (avoids forcing lazy __dict__ creation on 3.11+)."""
+    tracemalloc.start()
+    tracemalloc.clear_traces()
+    dict_objs = [PointDict(float(i), float(i + 1)) for i in range(count)]
+    dict_bytes, _ = tracemalloc.get_traced_memory()
+    del dict_objs
+
+    tracemalloc.clear_traces()
+    slot_objs = [PointSlots(float(i), float(i + 1)) for i in range(count)]
+    slot_bytes, _ = tracemalloc.get_traced_memory()
+    del slot_objs
+    tracemalloc.stop()
     return dict_bytes, slot_bytes
 
 
@@ -56,10 +64,11 @@ def demo() -> None:
     collected = gc.collect()
     print(f"  gc.collect() freed {collected} cyclic objects")
 
-    print("\n=== 4. __dict__ vs __slots__ Memory Footprint ===")
-    dict_bytes, slot_bytes = compare_slots_memory()
-    print(f"  PointDict  (obj + __dict__): {dict_bytes} bytes")
-    print(f"  PointSlots (fixed slots):    {slot_bytes} bytes")
+    print("\n=== 4. __dict__ vs __slots__ Real Heap Footprint (5,000 instances via tracemalloc) ===")
+    dict_bytes, slot_bytes = compare_slots_memory(5_000)
+    saved_pct = (1 - slot_bytes / dict_bytes) * 100
+    print(f"  PointDict  (5k objs): {dict_bytes:,} bytes")
+    print(f"  PointSlots (5k objs): {slot_bytes:,} bytes  (~{saved_pct:.1f}% less heap memory)")
 
 
 if __name__ == "__main__":

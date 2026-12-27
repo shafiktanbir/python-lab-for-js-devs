@@ -5,6 +5,7 @@ from __future__ import annotations
 import time
 from collections.abc import Iterator
 from contextlib import contextmanager
+from typing import overload
 
 
 class PositiveNumber:
@@ -13,10 +14,17 @@ class PositiveNumber:
     def __set_name__(self, owner: type, name: str) -> None:
         self.private_name = f"_{name}"
 
+    @overload
+    def __get__(self, instance: None, owner: type) -> PositiveNumber: ...
+
+    @overload
+    def __get__(self, instance: object, owner: type) -> float: ...
+
     def __get__(self, instance: object | None, owner: type) -> float | PositiveNumber:
         if instance is None:
             return self
-        return getattr(instance, self.private_name)
+        val: float = getattr(instance, self.private_name)
+        return val
 
     def __set__(self, instance: object, value: float) -> None:
         if not isinstance(value, (int, float)) or value < 0:

@@ -19,5 +19,4 @@ build/
 
 # OS / Editors
 .DS_Store
-.vscode/
 .idea/

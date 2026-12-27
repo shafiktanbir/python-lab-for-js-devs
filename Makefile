@@ -1,8 +1,9 @@
-.PHONY: setup test test-django lint demos practice-01 practice-02 practice-03 django-run
+.PHONY: setup test test-django lint typecheck demos practice-01 practice-02 practice-03 practice-04 django-run
 
 PYTHON := .venv/bin/python
 PYTEST := .venv/bin/pytest
 RUFF := .venv/bin/ruff
+MYPY := .venv/bin/mypy
 
 setup:
 	uv venv --python 3.12
@@ -11,13 +12,17 @@ setup:
 
 test:
 	$(PYTEST) -v
-	$(PYTHON) 05_django_under_the_hood/manage.py test products -v 2
+	$(PYTHON) 05_django_under_the_hood/manage.py test products.tests -v 2
 
 test-django:
-	$(PYTHON) 05_django_under_the_hood/manage.py test products -v 2
+	$(PYTHON) 05_django_under_the_hood/manage.py test products.tests -v 2
 
 lint:
 	$(RUFF) check .
+	$(MYPY) 01_core_for_js_devs 02_oop_and_python_internals 03_concurrency_and_async 04_applied_projects
+
+typecheck:
+	$(MYPY) 01_core_for_js_devs 02_oop_and_python_internals 03_concurrency_and_async 04_applied_projects
 
 demos:
 	$(PYTHON) 01_core_for_js_devs/01_types_mutability_gotchas.py
@@ -40,6 +45,9 @@ practice-02:
 
 practice-03:
 	$(PYTHON) 03_concurrency_and_async/practice_03.py
+
+practice-04:
+	$(PYTHON) 05_django_under_the_hood/manage.py test products.practice_tests -v 2
 
 django-run:
 	$(PYTHON) 05_django_under_the_hood/manage.py migrate
