@@ -30,7 +30,12 @@ async def _check_with_timeout() -> None:
         await asyncio.sleep(0.2)
         return "late"
 
-    assert await with_timeout(slow(), 0.02, "timed_out") == "timed_out"
+    coro = slow()
+    try:
+        assert await with_timeout(coro, 0.02, "timed_out") == "timed_out"
+    except NotImplementedError:
+        coro.close()
+        raise
 
 
 async def _check_map_concurrent() -> None:
