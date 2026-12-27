@@ -4,7 +4,9 @@ A fast-track, hands-on **Python, CPython internals, concurrency, and Django** pr
 
 Instead of sitting through 6+ hours of beginner syntax tutorials (specifically distilled from Programming with Mosh's [Python Full Course for Beginners](https://www.youtube.com/watch?v=_uQrJ0TkZlc)), this repo compresses every concept from that curriculum into runnable scripts and katas—then goes deep into what production backend engineers actually need: **CPython bytecode & memory**, **descriptors & data model**, **the GIL vs `threading` vs `multiprocessing` vs `asyncio` (compared to Node.js)**, and **how Django works under the hood (WSGI, middleware onion, ORM lazy queries, N+1 prevention)**.
 
-> **Start Here (Architecture & Runtime Guide):** Read [**Python Internals Deep Dive for JS / V8 / Node.js Engineers**](./docs/PYTHON_INTERNALS_FOR_JS_DEVS.md) — maps V8 JIT, hidden classes, tracing GC, prototype chains, and `libuv` directly onto CPython bytecode, `PyObject`, refcounting + `pymalloc`, Descriptors, the GIL, `asyncio`, and Django ORM internals.
+> **Step-by-Step Execution Checklist:** Open [**`TODO.md`**](./TODO.md) first — 18 ordered checkboxes with exact files to open, why each step matters for a JS/TS engineer, and the exact command to run.
+>
+> **Architecture & Runtime Reference:** Read [**Python Internals Deep Dive for JS / V8 / Node.js Engineers**](./docs/PYTHON_INTERNALS_FOR_JS_DEVS.md) — maps V8 JIT, hidden classes, tracing GC, prototype chains, and `libuv` directly onto CPython bytecode, `PyObject`, refcounting + `pymalloc`, Descriptors, the GIL, `asyncio`, and Django ORM internals.
 
 ---
 
