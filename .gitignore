@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Django
+05_django_under_the_hood/db.sqlite3
+05_django_under_the_hood/db.sqlite3-journal
+
+# Generated lab outputs
+04_applied_projects/output/
+
+# OS / Editors
+.DS_Store
+.vscode/
+.idea/
