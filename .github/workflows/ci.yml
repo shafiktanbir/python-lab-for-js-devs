@@ -21,7 +21,7 @@ jobs:
       - name: Lint (Ruff) & Typecheck (mypy)
         run: |
           .venv/bin/ruff check .
-          .venv/bin/mypy 01_core_for_js_devs 02_oop_and_python_internals 03_concurrency_and_async 04_applied_projects
+          .venv/bin/mypy 01_core_for_js_devs 02_oop_and_python_internals 03_concurrency_and_async 04_applied_projects 06_production_backend_simulation/sim_api 06_production_backend_simulation/practice_05.py
       - name: Run pytest suite
         run: .venv/bin/pytest -v
       - name: Run Django tests (incl. N+1 query assertions)

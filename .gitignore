@@ -10,9 +10,10 @@ build/
 .pytest_cache/
 .ruff_cache/
 
-# Django
+# Django & FastAPI local DBs
 05_django_under_the_hood/db.sqlite3
 05_django_under_the_hood/db.sqlite3-journal
+06_production_backend_simulation/sim.db
 
 # Generated lab outputs
 04_applied_projects/output/

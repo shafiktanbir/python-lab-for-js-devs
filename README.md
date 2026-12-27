@@ -28,9 +28,11 @@ make practice-01    # Core Python, safe_get, memoize
 make practice-02    # Descriptors, context manager, generator
 make practice-03    # Asyncio timeout + bounded concurrency preserving order
 make practice-04    # Django ORM prefetch_related (2 queries) + atomic stock decrement
+make practice-05    # FastAPI/Pydantic v2 validator + Idempotent payment + async queue
 
-# 5. Boot the Django lab server (http://127.0.0.1:8000/products/api/)
-make django-run
+# 5. Boot the Django or FastAPI lab servers
+make django-run     # Django on http://127.0.0.1:8000/products/api/
+make fastapi-run    # FastAPI on http://127.0.0.1:8001/docs
 ```
 
 ---
@@ -45,6 +47,7 @@ make django-run
 | *(Senior Deep Dive — Beyond Video)* | [`03_concurrency_and_async/`](./03_concurrency_and_async/) | The **GIL**, `threading` vs `ProcessPoolExecutor` benchmarks, `asyncio` vs Node.js `libuv` (lazy coroutines vs eager Promises!), `TaskGroup`, `Semaphore`, and a **60-line Event Loop from scratch** |
 | `03:55` – `04:58` Project 1 (Automation) & Project 2 (Machine Learning) | [`04_applied_projects/`](./04_applied_projects/) | Zero-bloat CSV/report batch pipeline (`pathlib` + `csv` + `dataclasses`) and a pure-Python train/test split + k-NN classifier so you see how ML works under the hood |
 | `04:58` – `06:14` Project 3 (Django Website) + Internals | [`05_django_under_the_hood/`](./05_django_under_the_hood/) | Full runnable Django 5 app (`pyshop`), WSGI vs ASGI, custom timing middleware (Express comparison), ORM lazy `QuerySet`, and `assertNumQueries` proving `select_related` kills N+1 queries |
+| *(Phase 2 — Production Async Backend)* | [`06_production_backend_simulation/`](./06_production_backend_simulation/) | **FastAPI + Pydantic v2 + Async SQLAlchemy 2.0 + Redis/InMemory Worker Queue + Docker Compose (Postgres/Redis)** with async ASGI integration tests (`httpx`) & idempotency kata |
 
 ---
 
