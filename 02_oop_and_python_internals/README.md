@@ -26,3 +26,6 @@ When you access `product.price` in Django or a `@property` in Python, CPython's 
 - `02_data_model_and_descriptors.py` — Dunder methods, context managers (`with`), custom `PositiveNumber` descriptor
 - `03_oop_mro_dataclasses.py` — `@dataclass`, `typing.Protocol` (TypeScript interfaces!), C3 MRO, `pathlib`
 - `practice_02.py` — Hands-on katas (`make practice-02`)
+
+---
+**Reading Sequence:** [← 01 Core Python](../01_core_for_js_devs/README.md) | [Index](../README.md) | [Next: 03 Concurrency & Async →](../03_concurrency_and_async/README.md)

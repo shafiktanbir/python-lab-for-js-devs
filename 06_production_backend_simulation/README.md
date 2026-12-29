@@ -28,3 +28,6 @@ make practice-05
 ```bash
 docker compose -f 06_production_backend_simulation/docker-compose.yml up --build
 ```
+
+---
+**Reading Sequence:** [← 05 Django Under the Hood](../05_django_under_the_hood/README.md) | [Index](../README.md) | [Full Checklist (`TODO.md`) →](../TODO.md)

@@ -15,3 +15,6 @@ Instead of treating `scikit-learn` as a magic black box, implements the exact 5-
 3. Feature normalization (min-max scaling)
 4. `KNNClassifier` (`fit` / `predict` using Euclidean distance)
 5. Accuracy score evaluation & model JSON serialization (analogous to `joblib.dump`)
+
+---
+**Reading Sequence:** [← 03 Concurrency & Async](../03_concurrency_and_async/README.md) | [Index](../README.md) | [Next: 05 Django Under the Hood →](../05_django_under_the_hood/README.md)

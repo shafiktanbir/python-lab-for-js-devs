@@ -25,3 +25,6 @@ JavaScript developers already understand event loops. Here is the exact mental m
 - `02_asyncio_vs_nodejs.py` — `create_task`, `gather`, `TaskGroup`, `Semaphore` rate limiter, `to_thread`
 - `03_mini_event_loop.py` — Build a working cooperative event loop from scratch in ~60 lines!
 - `practice_03.py` — Hands-on async katas (`make practice-03`)
+
+---
+**Reading Sequence:** [← 02 OOP & Internals](../02_oop_and_python_internals/README.md) | [Index](../README.md) | [Next: 04 Applied Projects →](../04_applied_projects/README.md) *(60-min express: jump to [06 FastAPI Backend →](../06_production_backend_simulation/README.md))*

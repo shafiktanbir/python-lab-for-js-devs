@@ -9,7 +9,7 @@ from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response, status
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -90,14 +90,20 @@ def create_app(
         db: AsyncSession = Depends(get_db),  # noqa: B008
     ) -> OrderAccepted:
         sku = payload.sku.strip().upper()
-        result = await db.execute(select(Item).where(Item.sku == sku))
-        item = result.scalar_one_or_none()
-        if item is None:
-            raise HTTPException(status_code=404, detail=f"SKU {sku!r} not found.")
-        if item.stock < payload.quantity:
+        # Atomic conditional UPDATE prevents overselling under concurrent requests
+        stmt = (
+            update(Item)
+            .where(Item.sku == sku, Item.stock >= payload.quantity)
+            .values(stock=Item.stock - payload.quantity)
+            .returning(Item.id)
+        )
+        updated_id = await db.scalar(stmt)
+        if updated_id is None:
+            exists = await db.scalar(select(Item.id).where(Item.sku == sku))
+            if exists is None:
+                raise HTTPException(status_code=404, detail=f"SKU {sku!r} not found.")
             raise HTTPException(status_code=409, detail="Insufficient stock.")
 
-        item.stock -= payload.quantity
         await db.commit()
 
         order_id = f"ord-{uuid.uuid4().hex[:8]}"

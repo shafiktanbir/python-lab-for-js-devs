@@ -4,9 +4,23 @@ A fast-track, hands-on **Python, CPython internals, concurrency, and Django** pr
 
 Instead of sitting through 6+ hours of beginner syntax tutorials (specifically distilled from Programming with Mosh's [Python Full Course for Beginners](https://www.youtube.com/watch?v=_uQrJ0TkZlc)), this repo compresses every concept from that curriculum into runnable scripts and katas—then goes deep into what production backend engineers actually need: **CPython bytecode & memory**, **descriptors & data model**, **the GIL vs `threading` vs `multiprocessing` vs `asyncio` (compared to Node.js)**, and **how Django works under the hood (WSGI, middleware onion, ORM lazy queries, N+1 prevention)**.
 
-> **Step-by-Step Execution Checklist:** Open [**`TODO.md`**](./TODO.md) first — 18 ordered checkboxes with exact files to open, why each step matters for a JS/TS engineer, and the exact command to run.
->
-> **Architecture & Runtime Reference:** Read [**Python Internals Deep Dive for JS / V8 / Node.js Engineers**](./docs/PYTHON_INTERNALS_FOR_JS_DEVS.md) — maps V8 JIT, hidden classes, tracing GC, prototype chains, and `libuv` directly onto CPython bytecode, `PyObject`, refcounting + `pymalloc`, Descriptors, the GIL, `asyncio`, and Django ORM internals.
+> **Start Here — Choose Your Track:**
+> - **Track A — 60-Minute Senior Express Read:** Follow the 5-step numbered reading sequence below to absorb CPython internals, concurrency, Django, and FastAPI in 1 hour.
+> - **Track B — Full 4-Day Hands-On Lab (~6–8 hrs):** Open [**`TODO.md`**](./TODO.md) for 18 ordered checkboxes + 5 graded practice katas + Docker Postgres/Redis stack.
+
+---
+
+## Start Here: 60-Minute Reading Sequence (Zero Guessing)
+
+Read and run these files **in exact order** if you are a senior JS/TS engineer who wants the full Python backend mental model in 1 hour:
+
+1. **0–15 min — Runtime & Internals Map:** Read [**`docs/PYTHON_INTERNALS_FOR_JS_DEVS.md`**](./docs/PYTHON_INTERNALS_FOR_JS_DEVS.md) *(V8/libuv/ESM → CPython/GIL/asyncio/imports)*.
+2. **15–25 min — Core JS→Python Traps:** Read & run [`01_core_for_js_devs/README.md`](./01_core_for_js_devs/README.md) → [`01_types_mutability_gotchas.py`](./01_core_for_js_devs/01_types_mutability_gotchas.py) → [`03_functions_closures_eafp.py`](./01_core_for_js_devs/03_functions_closures_eafp.py).
+3. **25–40 min — GIL & `asyncio` vs Node.js:** Read & run [`03_concurrency_and_async/README.md`](./03_concurrency_and_async/README.md) → [`01_gil_threads_vs_processes.py`](./03_concurrency_and_async/01_gil_threads_vs_processes.py) → [`02_asyncio_vs_nodejs.py`](./03_concurrency_and_async/02_asyncio_vs_nodejs.py) → [`03_mini_event_loop.py`](./03_concurrency_and_async/03_mini_event_loop.py).
+4. **40–50 min — Modern Async Backend (FastAPI + SQLAlchemy 2.0):** Read [`06_production_backend_simulation/README.md`](./06_production_backend_simulation/README.md) → [`sim_api/app.py`](./06_production_backend_simulation/sim_api/app.py) → [`sim_api/database.py`](./06_production_backend_simulation/sim_api/database.py).
+5. **50–60 min — Django Request Lifecycle & N+1 Proof:** Read [`05_django_under_the_hood/README.md`](./05_django_under_the_hood/README.md) → [`pyshop/middleware.py`](./05_django_under_the_hood/pyshop/middleware.py) → [`products/views.py`](./05_django_under_the_hood/products/views.py), then run `make test`.
+
+*(Every guide and module README ends with a `← Prev | Next →` link so you never lose your place.)*
 
 ---
 
@@ -70,8 +84,11 @@ make fastapi-run    # FastAPI on http://127.0.0.1:8001/docs
 
 ---
 
-## Suggested 3-Day Fast-Track Study Plan
+## Suggested 4-Day Fast-Track Study Plan (Full Hands-On Mastery)
 
-- **Day 1 (2–3 hrs):** Run `01_core_for_js_devs/` demos, read the JS gotchas README, solve `practice_01.py`, then inspect bytecode & descriptors in `02_oop_and_python_internals/` and solve `practice_02.py`.
-- **Day 2 (2–3 hrs):** Run the GIL benchmark and mini event loop in `03_concurrency_and_async/`, compare `asyncio` to Node.js, and solve `practice_03.py`. Run `04_applied_projects/`.
-- **Day 3 (2–3 hrs):** Explore `05_django_under_the_hood/`, trace a request through `middleware.py -> urls.py -> views.py -> models.py`, run `make test-django`, and add a new endpoint + ORM filter with an `assertNumQueries` test.
+Follow the step-by-step checklist in [**`TODO.md`**](./TODO.md):
+
+- **Day 1 (~2 hrs):** Read `docs/PYTHON_INTERNALS_FOR_JS_DEVS.md` (Sections 1–5), run `01_core_for_js_devs/` & `02_oop_and_python_internals/` demos, and solve `practice_01.py` & `practice_02.py`.
+- **Day 2 (~2 hrs):** Read Section 6, run the GIL benchmark and mini event loop in `03_concurrency_and_async/`, solve `practice_03.py`, and run `04_applied_projects/`.
+- **Day 3 (~2 hrs):** Read Section 7, trace a Django request in `05_django_under_the_hood/` (`middleware.py -> urls.py -> views.py -> models.py`), run `make test-django`, and solve `practice_04.py`.
+- **Day 4 (~2 hrs):** Read Sections 8–9 & `06_production_backend_simulation/README.md`, boot FastAPI (`make fastapi-run`), solve `practice_05.py` (Pydantic v2 + idempotent payments), and optionally run the Docker Postgres/Redis stack.

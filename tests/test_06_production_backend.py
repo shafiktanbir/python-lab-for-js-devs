@@ -66,6 +66,13 @@ async def test_fastapi_sqlalchemy_pydantic_and_worker_flow(tmp_path: Path) -> No
         items = (await client.get("/items")).json()
         assert items[0]["stock"] == 3
 
+        # 6b. Overselling returns 409 and leaves stock untouched; missing SKU returns 404
+        oversell = await client.post("/orders", json={"sku": "kb-01", "quantity": 10})
+        assert oversell.status_code == 409
+        missing = await client.post("/orders", json={"sku": "no-such-sku", "quantity": 1})
+        assert missing.status_code == 404
+        assert (await client.get("/items")).json()[0]["stock"] == 3
+
     # 7. Background worker consumes and executes the queued job
     fulfilled: list[dict[str, Any]] = []
 

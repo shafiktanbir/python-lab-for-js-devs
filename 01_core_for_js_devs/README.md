@@ -16,3 +16,6 @@ Covers video timestamps `00:00` – `03:01` (variables, types, strings, operator
 - `02_collections_comprehensions.py` — Lists, tuples, sets, dicts, star unpacking, comprehensions vs `.map/.filter`
 - `03_functions_closures_eafp.py` — `*args/**kwargs`, keyword-only params, decorators, EAFP exception handling
 - `practice_01.py` — Hands-on katas with built-in self-tests (`make practice-01`)
+
+---
+**Reading Sequence:** [← Internals Guide](../docs/PYTHON_INTERNALS_FOR_JS_DEVS.md) | [Index](../README.md) | [Next: 02 OOP & CPython Internals →](../02_oop_and_python_internals/README.md) *(60-min express: jump to [03 Concurrency →](../03_concurrency_and_async/README.md))*

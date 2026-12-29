@@ -31,3 +31,6 @@ make django-run
 #   http://127.0.0.1:8000/products/api/
 # Inspect the `X-Process-Time-Ms` response header injected by RequestTimingMiddleware!
 ```
+
+---
+**Reading Sequence:** [← 04 Applied Projects](../04_applied_projects/README.md) | [Index](../README.md) | [Next: 06 Production FastAPI Backend →](../06_production_backend_simulation/README.md)

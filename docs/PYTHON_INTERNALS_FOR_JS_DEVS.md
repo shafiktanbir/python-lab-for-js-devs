@@ -167,3 +167,26 @@ HTTP Request
 | `Prisma` / `Drizzle` / `TypeORM` | `Django ORM` / `SQLAlchemy 2.0` |
 | `Vitest` / `Jest` | `pytest` + `pytest-asyncio` |
 | `BullMQ` | `Celery` / `ARQ` / `Dramatiq` |
+
+---
+
+## 9. Imports, Packages & Virtualenvs (vs ESM & `node_modules`)
+
+The #1 day-one friction point for JS/TS engineers in Python is `ModuleNotFoundError` and how Python resolves imports:
+
+| Concept | Node.js / TypeScript | Python 3.12+ |
+| :--- | :--- | :--- |
+| Dependency isolation | Local `./node_modules` folder per repo | Isolated **`.venv/`** virtualenv per repo (`uv venv` + `uv pip install -e ".[dev]"`) |
+| Manifest & lockfile | `package.json` + `pnpm-lock.yaml` | `pyproject.toml` + `uv.lock` |
+| Module search path | Walks up parent `node_modules/` directories | Searches **`sys.path`** in order: script dir (or CWD for `python -m`), `PYTHONPATH`, stdlib, `.venv/.../site-packages` |
+| Package marker | Any folder with `index.ts` or `package.json` | A directory with `__init__.py` (regular package) — without it, tools/pytest treat it as a namespace package |
+| Running internal modules | `node src/server.js` | **`python -m pkg.module`** (runs inside package context so relative imports like `from .database import Item` work!) |
+| Editable local install | Workspace link (`workspace:*`) | `uv pip install -e .` (puts your project root on `sys.path` cleanly — no `sys.path.append("../..")` hacks) |
+
+### 3 Rules That Eliminate 99% of Python Import Bugs
+1. **Always activate/use `.venv/bin/python` (never system `python3`):** If `pytest` or `uvicorn` says a package is missing, you invoked the wrong interpreter.
+2. **Never run a submodule file directly with `python pkg/sub.py` if it uses relative imports (`from .foo import bar`):** Run `python -m pkg.sub` from the parent directory instead.
+3. **Avoid naming your script after a stdlib or third-party package** (e.g., `redis.py`, `json.py`, `http.py`) — because CWD is first on `sys.path`, your file will shadow the real library!
+
+---
+**Reading Sequence:** [← Index (60-Min Path)](../README.md) | [Next: 01 Core Python Gotchas →](../01_core_for_js_devs/README.md) | [Full Checklist (`TODO.md`)](../TODO.md)
